@@ -7,37 +7,32 @@ const enquiry = (name) =>
 
 export default function Services() {
   return (
-    <section id="services" className="services-section bg-brand-surface py-[72px] md:py-28">
+    <section id="services" className="bg-brand-surface py-[72px] md:py-28">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <p className="section-kicker">What we build</p>
         <h2 className="section-title max-w-[760px] !mt-0">Three ways we help your business</h2>
         <p className="lead">
           Websites and software, automation for customer service, and the technology that keeps them running. Use them together or on their own. What is listed under each service is typical, not automatic, and your quote sets the exact scope.
         </p>
 
         <div className="mt-14 grid gap-14">
-          {serviceGroups.map((group, groupIndex) => (
-            <div key={group.id} className="service-group grid gap-6 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-12">
-              <div className="service-group__intro lg:sticky lg:top-28 lg:self-start">
-                <span className="service-group__index">0{groupIndex + 1}</span>
+          {serviceGroups.map((group) => (
+            <div key={group.id} className="grid gap-6 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-12">
+              <div className="lg:sticky lg:top-28 lg:self-start">
                 <h3 className="text-[26px] leading-tight font-bold">{group.title}</h3>
                 <p className="mt-3 text-base leading-relaxed text-brand-muted">{group.audience}</p>
               </div>
 
-              <div className="service-group__list border-t border-brand-line">
-                {group.services.map((service, serviceIndex) => {
+              <div className="border-t border-brand-line">
+                {group.services.map((service) => {
                   const pkg = service.packageId ? packages.find(p => p.id === service.packageId) : null;
                   const showPricing = pkg || service.careLink;
                   const isCustomQuoted = service.customQuoted;
                   
                   return (
-                    <article key={service.id} className="service-card grid gap-4 border-b border-brand-line py-7 last:border-b-0">
-                      <div className="service-card__heading">
-                        <span className="service-card__number">{String(serviceIndex + 1).padStart(2, '0')}</span>
-                        <div>
+                    <article key={service.id} className="grid gap-4 border-b border-brand-line py-7 last:border-b-0">
+                      <div>
                         <h4 className="font-display text-xl font-semibold leading-snug">{service.name}</h4>
                         <p className="mt-2 text-base leading-relaxed text-brand-muted">{service.summary}</p>
-                        </div>
                       </div>
                       <ul className="check-list">
                         {service.includes.map((item) => (

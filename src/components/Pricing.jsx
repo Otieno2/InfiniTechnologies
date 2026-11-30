@@ -14,7 +14,6 @@ export default function Pricing() {
   return (
     <section id="pricing" className="bg-white py-[72px] md:py-28">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <p className="section-kicker">Straightforward investment</p>
         <h2 className="section-title max-w-[760px] !mt-0">Starting prices and clear terms</h2>
         <p className="lead">
           Four packages with a starting price, so you can see whether it fits your budget before you ask. Your written quote confirms the exact price for your scope.
@@ -22,7 +21,7 @@ export default function Pricing() {
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {packages.map((p) => (
-            <article key={p.id} className="pricing-card card flex flex-col">
+            <article key={p.id} className="card flex flex-col">
               <p className="font-display text-sm font-semibold text-brand-blue">One-time project fee</p>
               <h3 className="mt-3 text-[22px] leading-tight font-semibold">{p.name}</h3>
               <p className="mt-4 text-sm text-brand-muted">Starting from</p>
