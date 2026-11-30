@@ -42,9 +42,9 @@ export default function Header() {
   return (
     <>
       <nav aria-label="Main" className="sticky top-0 z-50 border-b border-brand-line bg-white">
-        <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-[76px] sm:px-8">
           <a href="/#top" aria-label="InfiniTechnologies home" className="flex items-center">
-            <img src={logo} alt="InfiniTechnologies" width="702" height="70" className="h-7 w-auto sm:h-8" />
+            <img src={logo} alt="InfiniTechnologies" width="702" height="70" className="h-[25px] w-auto sm:h-8" />
           </a>
 
           <div className="hidden gap-7 lg:flex xl:gap-9">
@@ -86,9 +86,9 @@ export default function Header() {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            className="absolute inset-y-0 right-0 flex h-[100dvh] w-80 max-w-[88vw] animate-slideInRight flex-col bg-white shadow-panel"
+            className="absolute inset-y-0 right-0 flex h-[100dvh] w-[min(22rem,92vw)] max-w-[92vw] animate-slideInRight flex-col bg-white shadow-panel"
           >
-            <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-brand-line px-5">
+            <div className="flex h-16 shrink-0 items-center justify-between border-b border-brand-line px-5 sm:h-[76px]">
               <img src={mark} alt="" aria-hidden="true" className="h-7 w-auto" />
               <button
                 ref={closeButtonRef}

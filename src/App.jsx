@@ -10,6 +10,7 @@ import BusinessSupport from './components/BusinessSupport';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import EVAChat from './components/EVAChat';
+import MobileActionDock from './components/MobileActionDock';
 import LegalPage from './components/LegalPage';
 import ServicePage from './components/ServicePage';
 import { legalPages } from './data/legal';
@@ -93,6 +94,7 @@ function App() {
       )}
       <Footer />
       <EVAChat />
+      <MobileActionDock />
     </div>
   );
 }
