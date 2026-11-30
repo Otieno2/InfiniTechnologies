@@ -5,6 +5,6 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   server: {
-    allowedHosts: ['.us3.manus.computer'],
+    allowedHosts: ['.us3.manus.computer', '.us5.manus.computer'],
   },
 })
