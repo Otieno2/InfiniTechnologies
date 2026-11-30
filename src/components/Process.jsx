@@ -10,6 +10,7 @@ export default function Process() {
   return (
     <section id="process" className="bg-brand-surface py-[72px] md:py-28">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <p className="section-kicker">A clear path forward</p>
         <h2 className="section-title max-w-[760px] !mt-0">What happens after you get in touch</h2>
         <p className="lead">Five steps from first message to a working solution, with a written agreement before work begins.</p>
 
@@ -25,7 +26,7 @@ export default function Process() {
               <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-brand-blue bg-white font-display text-lg font-bold text-brand-blue">
                 {i + 1}
               </span>
-              <div className="lg:mt-5">
+              <div className="process-step lg:mt-5">
                 <h3 className="text-lg font-semibold leading-snug">{step.title}</h3>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-brand-muted">{step.text}</p>
               </div>
