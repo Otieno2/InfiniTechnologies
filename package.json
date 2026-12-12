@@ -8,6 +8,7 @@
     "start": "vite",
     "build": "vite build && node scripts/pages.mjs",
     "lint": "oxlint",
+    "test": "node --test server/eva-proxy/worker.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
