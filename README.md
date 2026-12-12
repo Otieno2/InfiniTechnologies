@@ -1,51 +1,108 @@
 # InfiniTechnologies
 
-Marketing and enquiry site for InfiniTechnologies (React 19 + Vite + Tailwind CSS 3).
+A technology services website and enquiry experience built with React, Vite and Tailwind CSS. The site presents digital services, proposed packages, business information, FAQs and quote-request paths.
 
-## Run
+<figure>
+  <img src="src/assets/infinitechnologies-brand-preview.png" alt="InfiniTechnologies brand preview" width="720">
+  <figcaption>Brand preview asset included in the repository (not a screenshot of the live website).</figcaption>
+</figure>
+
+## What the site contains
+
+- Responsive marketing pages for websites, custom business systems and technology consulting.
+- Service information for utility bots, AI assistants and controlled automation.
+- Pricing/package presentation and ongoing-care plan information.
+- FAQ, contact and quote-request components.
+- Privacy and terms pages generated as separate routes during the build.
+- An optional EVA chat interface. It requires a separately deployed API endpoint to operate as an AI-backed service.
+- A configurable quote form that opens a prefilled WhatsApp message when no form endpoint is configured.
+
+The service descriptions and package prices in the source are editable business proposals, not evidence of completed client projects or guaranteed service delivery.
+
+## Technology
+
+- React 19
+- Vite
+- Tailwind CSS 3
+- JavaScript (ES modules)
+- Lucide icons
+- Optional EVA proxy worker in `server/eva-proxy`
+
+## Screenshots
+
+The repository includes a brand-preview image but no verified captures of the running website. Add actual browser screenshots to these paths after running the site:
+
+| Page / section | Suggested file |
+| --- | --- |
+| Homepage | `docs/screenshots/homepage.png` |
+| Services | `docs/screenshots/services.png` |
+| Pricing | `docs/screenshots/pricing.png` |
+| Quote / contact | `docs/screenshots/quote.png` |
+
+## Run locally
+
+### Requirements
+
+- Node.js compatible with the Vite version in `package.json`
+- npm
+
+### 1. Clone and install
 
 ```bash
+git clone https://github.com/Otieno2/InfiniTechnologies.git
+cd InfiniTechnologies
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build in dist/
-npm run preview  # serve the production build
-npm run lint
-node --test server/eva-proxy/worker.test.mjs   # EVA proxy tests
 ```
 
-## Where to change things
+### 2. Configure optional integrations
 
-| What | Where |
+Copy `.env.example` to `.env` and set only the values for services you have configured.
+
+- `VITE_QUOTE_FORM_ENDPOINT`: optional form endpoint. If empty, the quote form hands the enquiry to WhatsApp.
+- `VITE_EVA_API_URL`: optional URL for a separately deployed EVA API/proxy. If empty, the site should use its non-AI fallback.
+
+Do not add private API keys to frontend environment variables. Values prefixed with `VITE_` are exposed to the browser bundle.
+
+### 3. Start development
+
+```bash
+npm run dev
+```
+
+Vite prints the local development URL (usually `http://localhost:5173`).
+
+### 4. Build and preview
+
+```bash
+npm run build
+npm run preview
+npm run lint
+```
+
+To generate production URLs and sitemap metadata for a real domain:
+
+```bash
+SITE_URL=https://your-domain.example npm run build
+```
+
+Replace the example domain with a domain you control before publishing.
+
+## Project configuration
+
+| Purpose | File |
 | --- | --- |
-| Contact details, business hours, response promise, founder photo, budget ranges | `src/config.js` |
-| Services, boundaries and "typical inclusions" | `src/data/services.js` |
-| FAQ answers | `src/data/faq.js` |
-| Privacy Notice and Terms text | `src/data/legal.js` |
-| Brand colours, fonts | `tailwind.config.js` |
-| Logos and icons | `src/assets/` and `public/` |
+| Contact details, hours and form behaviour | `src/config.js` |
+| Business location | `src/data/business.js` |
+| Service descriptions | `src/data/services.js` |
+| Packages and care plans | `src/data/packages.js` |
+| FAQs | `src/data/faq.js` |
+| Legal-page draft text | `src/data/legal.js` |
+| Page content and route data | `src/data/pages.js` |
 
-Hours and the response promise live in `src/config.js` so the site, quote form, EVA widget and
-policies always agree. Only promise what you can meet.
+## Deployment notes
 
-## Before going live
+Before launch, verify that enquiry submissions reach an inbox you monitor, confirm WhatsApp contact details, replace example domain metadata, test on a real phone, and review the privacy/terms text against the actual services enabled. If EVA is enabled, review the proxy configuration and the information it is allowed to provide.
 
-1. **Quote form inbox.** Set `VITE_QUOTE_FORM_ENDPOINT` (see `.env.example`). Until then the form
-   hands the enquiry to WhatsApp instead of sending it, and says so honestly.
-2. **Founder photo.** Add a real photo to `src/assets` and set `FOUNDER.photo` in `src/config.js`.
-3. **EVA.** Either deploy `server/eva-proxy` and set `VITE_EVA_API_URL`, or leave it empty and the
-   site shows a plain "Talk to us" widget instead of EVA.
-4. **Policies.** `src/data/legal.js` is a draft that matches what the site does today. Have it
-   reviewed, and update it if you add analytics or switch EVA on.
-5. **Social image URL.** `index.html` points `og:image` at `/og-image.png`. Social platforms need an
-   absolute URL, so change it to `https://your-domain/og-image.png` once you have a domain.
-6. **Real-device test.** Submit a real enquiry from a phone and confirm it arrives.
+## Author
 
-## Prices, care plans and search
-
-- **Prices and InfiniCare tiers** live in `src/data/packages.js`. They are proposed figures: change them to what you can deliver at a profit. Standard payment terms are `DEPOSIT` in `src/config.js`.
-- **Where you are:** fill `town` and `county` in `src/data/business.js` when ready. They appear in the page text and search data.
-- **Real addresses:** `/websites/`, `/business-systems/`, `/whatsapp-assistants/`, `/privacy/`, `/terms/`. Page text is in `src/data/pages.js`. `npm run build` writes a file for each page.
-- **Build for launch** with your domain so canonical links, the social image and `sitemap.xml` are correct:
-  `SITE_URL=https://your-domain.co.ke npm run build`, then submit `/sitemap.xml` in Google Search Console.
-- **Google Business Profile** (free, not code): create it with your exact business name, phone and website, pick the service categories, add a few photos and your hours, and verify it. Keep the name, phone and town identical to the website.
-- **EVA:** if you switch it on, update `KNOWLEDGE` in `server/eva-proxy/worker.js` with the published starting prices first. Its rules currently say not to state prices.
+**Otieno Felix Opiyo** — [GitHub](https://github.com/Otieno2)
